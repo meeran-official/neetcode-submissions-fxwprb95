@@ -1,0 +1,30 @@
+class WordDictionary {
+    private class TrieNode {
+        boolean wordEnd;
+        Map<Character, TrieNode> children = new HashMap<>();
+    }
+    private TrieNode root;
+    public WordDictionary() {
+        root = new TrieNode();
+    }
+
+    public void addWord(String word) {
+        TrieNode cur = root;
+        for(char c : word.toCharArray()) {
+            cur.children.putIfAbsent(c, new TrieNode());
+            cur = cur.children.get(c);
+        }
+        cur.wordEnd = true;
+    }
+
+    public boolean search(String word) {
+        System.out.println(word);
+        TrieNode cur = root;
+        for(char c : word.toCharArray()) {
+            System.out.print(" " + c);
+            if(c != '.' && !cur.children.containsKey(c)) return false;
+            cur = cur.children.get(c);
+        }
+        return cur.wordEnd;
+    }
+}
